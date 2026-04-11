@@ -1,3 +1,8 @@
+## 1.0.3
+
+- update to jni 1.0.0 and regenerate kotlin and swift bindings
+- depend on jni_flutter to get Android context
+
 ## 1.0.2
 
 - Fix iOS build by adding missing Obj-C generated file
