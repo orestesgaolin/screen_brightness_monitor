@@ -15,8 +15,9 @@ dependencies:
   screen_brightness_monitor:
     path: ../
 
-  cupertino_icons: ^1.0.8
-  jni: ^0.15.2
+  cupertino_icons: ^1.0.9
+  jni: ^1.0.0
+  jni_flutter: ^1.0.1
 
 dev_dependencies:
   flutter_test:

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:jni/jni.dart' as jni;
+import 'package:jni_flutter/jni_flutter.dart' as jnif;
 
 import 'brightness_monitor.dart';
 import 'screen_brightness_monitor_android.g.dart';
@@ -15,13 +15,13 @@ class BrightnessMonitorAndroid implements BrightnessMonitor {
   /// Creates a [BrightnessMonitorAndroid] using the application context from the
   /// current Android activity.
   BrightnessMonitorAndroid() {
-    final context = jni.Jni.androidApplicationContext;
+    final context = jnif.androidApplicationContext;
     _native = ScreenBrightnessMonitor(context);
   }
 
   @override
   /// Returns the current screen brightness (0–255), or -1 on error.
-  int get brightness => _native.getBrightness();
+  int get brightness => _native.brightness;
 
   @override
   /// A broadcast stream that emits brightness values whenever the system
