@@ -32,7 +32,7 @@ Future<void> main() async {
     inputs: [
       ObjCCompatibleSwiftFileInput(
         files: [
-          packageRoot.resolve('ios/Classes/ScreenBrightnessMonitor.swift'),
+          packageRoot.resolve('ios/screen_brightness_monitor/Sources/screen_brightness_monitor/ScreenBrightnessMonitor.swift'),
         ],
       ),
     ],
@@ -42,7 +42,7 @@ Future<void> main() async {
         'lib/src/screen_brightness_monitor_ios.g.dart',
       ),
       objectiveCFile: packageRoot.resolve(
-        'ios/Classes/screen_brightness_monitor.m',
+        'ios/screen_brightness_monitor/Sources/screen_brightness_monitor_objc/screen_brightness_monitor.m',
       ),
     ),
     ffigen: FfiGeneratorOptions(
