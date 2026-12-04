@@ -24,6 +24,10 @@ Future<void> main() async {
     '--show-sdk-version',
   ])).stdout.toString().trim();
 
+  final objcOutputDir = packageRoot.resolve(
+    'ios/screen_brightness_monitor/Sources/screen_brightness_monitor_objc/',
+  );
+
   await SwiftGenerator(
     target: Target(
       triple: 'arm64-apple-ios$sdkVersion',
@@ -32,7 +36,9 @@ Future<void> main() async {
     inputs: [
       ObjCCompatibleSwiftFileInput(
         files: [
-          packageRoot.resolve('ios/Classes/ScreenBrightnessMonitor.swift'),
+          packageRoot.resolve(
+            'ios/screen_brightness_monitor/Sources/screen_brightness_monitor/ScreenBrightnessMonitor.swift',
+          ),
         ],
       ),
     ],
@@ -41,9 +47,7 @@ Future<void> main() async {
       dartFile: packageRoot.resolve(
         'lib/src/screen_brightness_monitor_ios.g.dart',
       ),
-      objectiveCFile: packageRoot.resolve(
-        'ios/Classes/screen_brightness_monitor.m',
-      ),
+      objectiveCFile: objcOutputDir.resolve('screen_brightness_monitor.m'),
     ),
     ffigen: FfiGeneratorOptions(
       objectiveC: fg.ObjectiveC(
@@ -55,5 +59,13 @@ Future<void> main() async {
         ),
       ),
     ),
-  ).generate(logger: logger, tempDirectory: Uri.directory('temp'));
+  ).generate(logger: logger, tempDirectory: objcOutputDir);
+
+  // Clean up object files emitted by swiftc alongside the generated header.
+  final dir = Directory.fromUri(objcOutputDir);
+  for (final entity in dir.listSync()) {
+    if (entity is File && entity.path.endsWith('.o')) {
+      entity.deleteSync();
+    }
+  }
 }

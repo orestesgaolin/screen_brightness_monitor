@@ -1,3 +1,8 @@
+## 1.1.0
+
+- Add Swift Package Manager (SPM) support for iOS (keeping CocoaPods backward compatibility)
+- Migrate example iOS app to Swift Package Manager
+
 ## 1.0.3
 
 - update to jni 1.0.0 and regenerate kotlin and swift bindings

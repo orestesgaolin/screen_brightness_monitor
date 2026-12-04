@@ -1,7 +1,7 @@
 #include <stdint.h>
 #import <Foundation/Foundation.h>
 #import <objc/message.h>
-#import "../../temp/screen_brightness_monitor.h"
+#import "screen_brightness_monitor.h"
 
 #if !__has_feature(objc_arc)
 #error "This file must be compiled with ARC enabled"
